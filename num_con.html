@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Base Converter</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="num_con.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Header -->
+
+        <header class="header">
+            <div class="logo">01</div>
+            <div>
+                <h1>Number Base Converter</h1>
+                <p>Convert numbers between different number systems</p>
+            </div>
+        </header>
+
+        <!-- Converter -->
+
+        <section class="converter">
+
+            <h2 class="section-title">Input Number</h2>
+
+            <div class="input-section">
+
+                <label class="input-label" for="numberInput">
+                    ENTER VALUE
+                </label>
+
+                <input
+                    type="text"
+                    id="numberInput"
+                    class="number-input"
+                    placeholder="Enter a number..."
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <label class="base-label">SELECT INPUT BASE</label>
+
+                <div class="base-options">
+
+                    <button id="bin" class="base-btn">
+                        <span>BIN</span>
+                        <small>Base 2</small>
+                    </button>
+
+                    <button id="oct" class="base-btn">
+                        <span>OCT</span>
+                        <small>Base 8</small>
+                    </button>
+
+                    <button id="dec" class="base-btn active">
+                        <span>DEC</span>
+                        <small>Base 10</small>
+                    </button>
+
+                    <button id="hex" class="base-btn">
+                        <span>HEX</span>
+                        <small>Base 16</small>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Results -->
+
+            <div class="results-header">
+                <h2>Conversion Results</h2>
+                <span>BASE 2 – 16</span>
+            </div>
+
+            <div class="results">
+
+                <!-- Binary -->
+
+                <div class="result-card">
+                    <div class="result-top">
+                        <div class="result-name">
+                            <span class="dot binary-dot"></span>
+                            Binary
+                        </div>
+                        <span class="base-tag">BIN</span>
+                    </div>
+
+                    <div class="result-bottom">
+                        <div class="result-value" id="binaryResult">—</div>
+                        <button class="copy-btn" data-copy="binaryResult"
+                            aria-label="Copy binary result">⧉</button>
+                    </div>
+                </div>
+
+                <!-- Octal -->
+
+                <div class="result-card">
+                    <div class="result-top">
+                        <div class="result-name">
+                            <span class="dot octal-dot"></span>
+                            Octal
+                        </div>
+                        <span class="base-tag">OCT</span>
+                    </div>
+
+                    <div class="result-bottom">
+                        <div class="result-value" id="octalResult">—</div>
+                        <button class="copy-btn" data-copy="octalResult"
+                            aria-label="Copy octal result">⧉</button>
+                    </div>
+                </div>
+
+                <!-- Decimal -->
+
+                <div class="result-card">
+                    <div class="result-top">
+                        <div class="result-name">
+                            <span class="dot decimal-dot"></span>
+                            Decimal
+                        </div>
+                        <span class="base-tag">DEC</span>
+                    </div>
+
+                    <div class="result-bottom">
+                        <div class="result-value" id="decimalResult">—</div>
+                        <button class="copy-btn" data-copy="decimalResult"
+                            aria-label="Copy decimal result">⧉</button>
+                    </div>
+                </div>
+
+                <!-- Hexadecimal -->
+
+                <div class="result-card">
+                    <div class="result-top">
+                        <div class="result-name">
+                            <span class="dot hex-dot"></span>
+                            Hexadecimal
+                        </div>
+                        <span class="base-tag">HEX</span>
+                    </div>
+
+                    <div class="result-bottom">
+                        <div class="result-value" id="hexResult">—</div>
+                        <button class="copy-btn" data-copy="hexResult"
+                            aria-label="Copy hexadecimal result">⧉</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="error" id="errorMessage">
+                Invalid number for the selected base.
+            </p>
+
+            <!-- Footer -->
+
+            <div class="footer">
+                <span class="support-text">
+                    Supports Binary, Octal, Decimal & Hexadecimal
+                </span>
+
+                <button class="clear-btn" id="clearBtn">
+                    CLEAR ALL
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+  <script src="num_con.js"></script>
+
+</body>
+</html>

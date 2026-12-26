@@ -1,0 +1,667 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root {
+    color-scheme: dark;
+    --bg: #071323;
+    --panel: #0d1e35;
+    --panel-light: #112743;
+    --line: rgba(119, 165, 220, .16);
+    --text: #edf5ff;
+    --muted: #91a8c4;
+    --cyan: #42c8ff;
+    --blue: #258dff;
+    --red: #ff4965;
+    --gold: #ffc857;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px;
+    color: var(--text);
+    background:
+        radial-gradient(
+            ellipse at 12% 0%,
+            rgba(30, 113, 190, .19),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 92% 30%,
+            rgba(91, 55, 190, .12),
+            transparent 32%
+        ),
+        var(--bg);
+    font-family: "DM Sans", sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+.app {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+}
+
+.topbar, .brand, .top-actions, .intro, .panel-heading, .turn-top, .board-footer, .bottom-bar, .footer-actions, .player-legend, .game-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar {
+    padding: 2px 0 28px;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    justify-content: flex-start;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.brand-name {
+    font: 700 15px "Space Grotesk", sans-serif;
+    letter-spacing: 1.5px;
+}
+
+.brand-name b {
+    color: var(--cyan);
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border: 2px solid #2f9fe9;
+    border-radius: 50%;
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 20px rgba(48, 167, 255, .2), inset 0 0 14px rgba(48, 167, 255, .13);
+}
+
+.brand-mark::before, .brand-mark::after {
+    content: "";
+    position: absolute;
+    background: #53cfff;
+}
+
+.brand-mark::before {
+    width: 2px;
+    height: 46px;
+}
+
+.brand-mark::after {
+    height: 2px;
+    width: 46px;
+}
+
+.needle {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    z-index: 1;
+}
+
+.needle-red {
+    border-bottom: 16px solid var(--red);
+    transform: translateY(-5px);
+}
+
+.needle-blue {
+    border-top: 13px solid var(--cyan);
+    transform: translateY(7px);
+}
+
+.compass-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: white;
+    z-index: 2;
+}
+
+.top-actions {
+    gap: 12px;
+}
+
+.mode-pill {
+    color: #a9c4df;
+    border: 1px solid var(--line);
+    background: rgba(17, 39, 67, .7);
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #4ce0a1;
+    box-shadow: 0 0 10px #4ce0a1;
+}
+
+.icon-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    color: #bdd3ec;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    cursor: pointer;
+}
+
+.intro {
+    padding: 30px 0 25px;
+}
+
+.eyebrow {
+    margin: 0 0 7px;
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+h1, h2, p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 5px;
+    font: 700 clamp(30px, 5vw, 43px) "Space Grotesk", sans-serif;
+    letter-spacing: -1.8px;
+}
+
+h1 span {
+    color: var(--cyan);
+}
+
+.subtitle, .muted {
+    color: var(--muted);
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 14px;
+}
+
+.round-card {
+    min-width: 82px;
+    padding: 10px 15px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(17, 39, 67, .65);
+}
+
+.round-label {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.round-card strong {
+    font: 700 23px "Space Grotesk", sans-serif;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(290px, .85fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+.panel {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(18, 42, 70, .96), rgba(10, 27, 48, .98));
+    box-shadow: 0 14px 35px rgba(0, 0, 0, .15);
+}
+
+.board-panel {
+    padding: 22px;
+}
+
+.panel-heading {
+    margin-bottom: 18px;
+}
+
+.panel-heading h2, .turn-card h2, .goal-card h2 {
+    margin: 0;
+    font: 600 18px "Space Grotesk", sans-serif;
+}
+
+.board-size {
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: #9ec9ed;
+    background: rgba(44, 137, 211, .12);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.board-wrap {
+    width: min(100%, 520px);
+    margin: 0 auto;
+    position: relative;
+    padding: 22px 0 0 22px;
+}
+
+.axis {
+    position: absolute;
+    color: #6f91b5;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.axis-top {
+    left: 22px;
+    right: 0;
+    top: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    text-align: center;
+}
+
+.axis-side {
+    top: 22px;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    align-items: center;
+}
+
+.game-board {
+    width: 100%;
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 5px;
+    padding: 7px;
+    border: 1px solid rgba(75, 161, 235, .45);
+    border-radius: 13px;
+    background: #09182b;
+    box-shadow: 0 0 0 4px rgba(38, 121, 190, .07), inset 0 0 25px rgba(0, 0, 0, .28);
+}
+
+.cell {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid rgba(102, 153, 205, .17);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #142e4c, #0e223b);
+}
+
+.token, .legend-token, .mini-token {
+    display: block;
+    border-radius: 50%;
+}
+
+.token {
+    width: 67%;
+    aspect-ratio: 1;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,.38), 0 4px 9px rgba(0,0,0,.35);
+}
+
+.cell.red, .legend-cell.red, .mini-cell.red {
+    background: radial-gradient(circle at 32% 25%, #ff8290, #f13e5d 58%, #a91637);
+    border: 2px solid #ff7890;
+}
+
+.cell.blue, .legend-cell.blue {
+    background: radial-gradient(circle at 32% 25%, #8ad9ff, #258dff 58%, #1450bd);
+    border: 2px solid #65c4ff;
+}
+
+.board-footer {
+    margin-top: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.player-legend {
+    justify-content: flex-start;
+    gap: 8px;
+    color: #b6c9df;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.legend-token {
+    width: 12px;
+    height: 12px;
+    margin-left: 8px;
+}
+
+.legend-token:first-child {
+    margin-left: 0;
+}
+
+.board-hint {
+    color: #6f8ba9;
+    font-size: 10px;
+}
+
+.side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.turn-card, .gravity-card {
+    padding: 18px;
+}
+
+.turn-top {
+    align-items: flex-start;
+}
+
+.turn-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mini-token {
+    width: 12px;
+    height: 12px;
+}
+
+.turn-number {
+    color: #ff8b9c;
+    font: 700 15px "Space Grotesk";
+    background: rgba(255, 73, 101, .12);
+    padding: 7px 9px;
+    border-radius: 9px;
+}
+
+.turn-description {
+    margin: 15px 0 12px;
+    color: #9fb4cd;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.turn-progress {
+    height: 5px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #1a304b;
+}
+
+.turn-progress span {
+    display: block;
+    width: 50%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ff4965, #ff9a9d);
+}
+
+.turn-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: #6e89a7;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.compact {
+    margin-bottom: 8px;
+}
+
+.gravity-symbol {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.muted {
+    margin-bottom: 14px;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.gravity-controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+}
+
+.gravity-button {
+    min-width: 0;
+    padding: 10px 3px 8px;
+    color: #a9c1dc;
+    border: 1px solid rgba(105, 152, 200, .22);
+    border-radius: 11px;
+    background: #102945;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.gravity-button span {
+    display: block;
+    font-size: 25px;
+    line-height: 1.1;
+    font-weight: 600;
+}
+
+.gravity-button small {
+    display: block;
+    margin-top: 4px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.gravity-button:not(.dull):hover {
+    transform: translateY(-3px);
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+}
+
+.gravity-button.selected {
+    border: 2px solid #38bdf8;
+    background: rgba(56, 189, 248, 0.2);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+
+.gravity-button.dull {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.gravity-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    padding: 9px;
+    color: #c5b98d;
+    border-radius: 9px;
+    background: rgba(255, 200, 87, .08);
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.note-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 16px;
+    height: 16px;
+    color: #1b1b1b;
+    border-radius: 50%;
+    background: var(--gold);
+    font-weight: 900;
+}
+
+.goal-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 17px;
+}
+
+.goal-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    height: 40px;
+    color: var(--gold);
+    border: 1px solid rgba(255, 200, 87, .3);
+    border-radius: 12px;
+    background: rgba(255, 200, 87, .09);
+    font-size: 22px;
+}
+
+.goal-card h2 {
+    margin-bottom: 4px;
+}
+
+.goal-card h2 span {
+    color: var(--gold);
+}
+
+.goal-card .muted {
+    margin: 0;
+    font-size: 10px;
+}
+
+.bottom-bar {
+    margin-top: 18px;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(12, 30, 51, .8);
+    gap: 12px;
+}
+
+.game-status {
+    justify-content: flex-start;
+    color: #a9bfd8;
+    font-size: 11px;
+}
+
+.footer-actions {
+    gap: 8px;
+}
+
+.secondary-button, .primary-button {
+    padding: 9px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.secondary-button {
+    color: #a9bfd8;
+    border: 1px solid var(--line);
+    background: #10243c;
+}
+
+.primary-button {
+    color: #06182a;
+    border: 1px solid #55d2ff;
+    background: linear-gradient(135deg, #6de0ff, #39aaff);
+    box-shadow: 0 5px 16px rgba(57, 170, 255, .15);
+}
+
+.primary-button span {
+    margin-left: 8px;
+}
+
+.disclaimer {
+    margin: 12px 0 0;
+    text-align: center;
+    color: #526b87;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 17px 13px;
+    }
+    .topbar {
+        padding-bottom: 18px;
+    }
+    .intro {
+        padding: 24px 0 19px;
+    }
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+    .board-panel {
+        padding: 17px 14px;
+    }
+    .side-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    .turn-card {
+        grid-column: 1 / -1;
+    }
+    .goal-card {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 460px) {
+    .mode-pill {
+        font-size: 8px;
+        padding: 7px 8px;
+    }
+    .brand-name {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+    .brand-mark {
+        width: 33px;
+        height: 33px;
+    }
+    .round-card {
+        min-width: 65px;
+        padding: 8px;
+    }
+    .side-column {
+        display: flex;
+    }
+    .gravity-controls {
+        gap: 5px;
+    }
+    .gravity-button span {
+        font-size: 22px;
+    }
+    .bottom-bar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .footer-actions {
+        width: 100%;
+    }
+    .footer-actions button {
+        flex: 1;
+    }
+}

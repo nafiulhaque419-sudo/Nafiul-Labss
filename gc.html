@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426">
+  <title>Gravity Compass</title>
+  <link rel="stylesheet" href="gc.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <audio id="player1WinAudio" src="player1-wins.mp3"></audio>
+      <audio id="player2WinAudio" src="player2-wins.mp3"></audio>
+      
+      <a class="brand" href="#" aria-label="Gravity Compass home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="needle needle-red"></span>
+          <span class="needle needle-blue"></span>
+          <span class="compass-dot"></span>
+        </span>
+        <span class="brand-name">GRAVITY <b>COMPASS</b></span>
+      </a>
+      <div class="top-actions">
+        <span class="mode-pill"><span class="status-dot"></span> LOCAL 2 PLAYER</span>
+        <button class="icon-button" type="button" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">THINK AHEAD. SHIFT THE BOARD.</p>
+        <h1>Gravity <span>Compass</span></h1>
+        <p class="subtitle">Place your token. Choose gravity. Connect four to win.</p>
+      </div>
+      <div class="round-card">
+        <span class="round-label">ROUND</span>
+        <strong>01</strong>
+      </div>
+    </section>
+
+    <section class="game-layout" aria-label="Gravity Compass game">
+      < class="board-panel panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">THE ARENA</p>
+            <h2>Game board</h2>
+          </div>
+          <span class="board-size">6 × 6</span>
+        </div>
+
+        <div class="board-wrap">
+          <div class="axis axis-top" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+          </div>
+          <div class="axis axis-side" aria-hidden="true">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+          </div>
+          <div class="game-board" role="img" aria-label="Six by six board with sample red and blue tokens">
+          </div>
+        </div>
+    </section>
+
+        <section class="gravity-card panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">YOUR NEXT MOVE</p>
+              <h2>Choose gravity</h2>
+            </div>
+            <span class="gravity-symbol">✧</span>
+          </div>
+          <p class="muted">After placing a token, choose which way everything moves.</p>
+          <div class="gravity-controls" aria-label="Gravity direction controls">
+            <button class="gravity-button" type="button" data-direction="up" aria-label="Gravity up"><span>↑</span><small>UP</small></button>
+            <button class="gravity-button" type="button" data-direction="down" aria-label="Gravity down"><span>↓</span><small>DOWN</small></button>
+            <button class="gravity-button" type="button" data-direction="left" aria-label="Gravity left"><span>←</span><small>LEFT</small></button>
+            <button class="gravity-button" type="button"  data-direction="right" aria-label="Gravity right"><span>→</span><small>RIGHT</small></button>
+          </div>
+          <div class="gravity-note"><span class="note-icon">!</span> You can't choose the same direction twice in a row.</div>
+        </section>
+
+    <footer class="bottom-bar">
+      <div class="game-status"><span class="status-dot"></span> <span>Waiting for Player 1's move</span></div>
+      <div class="footer-actions">
+        <button class="secondary-button" type="button">↶ &nbsp; Restart</button>
+        <button class="primary-button" type="button">How to play <span>→</span></button>
+      </div>
+    </footer>
+  </main>
+  <script src="gc.js"></script>
+</body>
+</html>

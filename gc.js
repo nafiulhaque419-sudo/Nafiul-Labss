@@ -100,7 +100,7 @@ function placeToken(){
           board[i][j]="blue";
           cells[i][j].classList.add("blue");
           p2t++;
-          if(p1t===4 && p2t===4){
+          if(p1t===5 && p2t===5){
              placementComplete=true;
           }
         }

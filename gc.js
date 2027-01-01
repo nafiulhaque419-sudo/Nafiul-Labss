@@ -93,14 +93,14 @@ function placeToken(){
         if(currentPlayer===1){          board[i][j]="red";
            cells[i][j].classList.add("red");
            p1t++;
-           if(p1t===4 && p2t===4){
+           if(p1t===6 && p2t===6){
              placementComplete=true;
            }
         }else{
           board[i][j]="blue";
           cells[i][j].classList.add("blue");
           p2t++;
-          if(p1t===5 && p2t===5){
+          if(p1t===6 && p2t===6){
              placementComplete=true;
           }
         }
